@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "natural-descent"
+version = "1.0.0"
+description = "Faithful numerical implementation, theorem validation, and mathematical report on optimization in fundamental machine learning: Gradient Descent, Newton's Method, KL Divergence, Fisher Information, Natural Gradient, and Adaptive Optimizers."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "LeatuyrBertyk", email = "phangialoc07@gmail.com" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "optimization",
+    "machine-learning",
+    "gradient-descent",
+    "newton-method",
+    "kl-divergence",
+    "fisher-information",
+    "natural-gradient",
+    "information-geometry",
+    "adaptive-optimizers",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -v"
+
+[tool.ruff]
+line-length = 95
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "NPY"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
