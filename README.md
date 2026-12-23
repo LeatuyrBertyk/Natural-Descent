@@ -4,7 +4,7 @@
 
 ## Overview
 
-Motivated by problem sets from Stanford University's CS229 (_Machine Learning_) course, this repository turns the mathematical narrative connecting first-order optimization, second-order curvature, information geometry, and modern adaptive deep learning optimizers into clean, tested, reproducible numerical software:
+While motivated by problem sets from Stanford University's CS229 (_Machine Learning_) course, the mathematical exposition, outline, and proofs are the author's own work ([optimization_in_ml.pdf](optimization_in_ml.pdf)). This repository turns that mathematical narrative connecting first-order optimization, second-order curvature, information geometry, and modern adaptive deep learning optimizers into clean, tested, reproducible numerical software:
 
 1. Gradient Descent (Section 1): First-order Taylor approximation, Cauchy–Schwarz steepest descent, batch / mini-batch / stochastic modes, learning-rate sensitivity, and ravine zig-zagging.
 2. Newton's Method (Section 2 & Appendix A): Second-order Taylor paraboloids, exact Hessian linear solves, Armijo backtracking line search, quadratic convergence, and the closed-form linear regression normal equation.
@@ -127,10 +127,10 @@ Read the complete mathematical exposition, theorem proofs, empirical validation 
 
 ## AI contribution
 
-The mathematical content, proofs, notation, and pedagogical progression originate from the author's monograph _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)).
+While motivated by problem sets from Stanford University's CS229 (_Machine Learning_) course, the mathematical content, outline, notation, derivations, and proofs are the author's own work from _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)).
 
 AI assistance (Google Neon) was used to format the English report, scaffold the repository packaging and CI configuration, implement the Python modules, unit/theorem test suite, and validation harness, and generate the reproducible SVG figures. All equations, numerical implementations, and validation outputs were reviewed and verified against automated tests.
 
 ## License and attribution
 
-Released under the MIT License; see [LICENSE](LICENSE). Mathematical derivations are motivated by problem sets from Stanford CS229 (_Machine Learning_) and faithfully adapted from _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)) by LeatuyrBertyk (`phangialoc07@gmail.com`).
+Released under the MIT License; see [LICENSE](LICENSE). While motivated by problem sets from Stanford CS229 (_Machine Learning_), the mathematical exposition, outline, and proofs are authored by LeatuyrBertyk / Phan Gia Loc (`phangialoc07@gmail.com`) in _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)).
