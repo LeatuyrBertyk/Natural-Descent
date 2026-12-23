@@ -4,7 +4,7 @@
 
 ## Overview
 
-This repository turns the mathematical narrative connecting first-order optimization, second-order curvature, information geometry, and modern adaptive deep learning optimizers into clean, tested, reproducible numerical software:
+Motivated by problem sets from Stanford University's CS229 (_Machine Learning_) course, this repository turns the mathematical narrative connecting first-order optimization, second-order curvature, information geometry, and modern adaptive deep learning optimizers into clean, tested, reproducible numerical software:
 
 1. Gradient Descent (Section 1): First-order Taylor approximation, Cauchy–Schwarz steepest descent, batch / mini-batch / stochastic modes, learning-rate sensitivity, and ravine zig-zagging.
 2. Newton's Method (Section 2 & Appendix A): Second-order Taylor paraboloids, exact Hessian linear solves, Armijo backtracking line search, quadratic convergence, and the closed-form linear regression normal equation.
@@ -133,4 +133,4 @@ AI assistance (Google Neon) was used to format the English report, scaffold the 
 
 ## License and attribution
 
-Released under the MIT License; see [LICENSE](LICENSE). Mathematical derivations are faithfully adapted from _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)) by LeatuyrBertyk (`phangialoc07@gmail.com`).
+Released under the MIT License; see [LICENSE](LICENSE). Mathematical derivations are motivated by problem sets from Stanford CS229 (_Machine Learning_) and faithfully adapted from _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)) by LeatuyrBertyk (`phangialoc07@gmail.com`).
