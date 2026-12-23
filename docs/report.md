@@ -117,7 +117,7 @@ Near a nondegenerate minimum, Newton's method achieves **quadratic convergence**
 
 A deeper conceptual limitation affects both gradient descent and Newton's method: both measure step sizes through the Euclidean geometry of the parameter vector $\theta$. In probabilistic machine learning, however, $\theta$ is merely a coordinate label for a probability distribution $P_\theta$. A small Euclidean perturbation in $\theta$ can deform $P_\theta$ dramatically in some regions of parameter space while leaving $P_\theta$ nearly unchanged in others. Measuring discrepancy directly between probability distributions motivates the Kullback–Leibler divergence.
 
-## 3. KL Divergence and mmaximum likelihood estimation {#sec-kl-mle}
+## 3. KL Divergence and maximum likelihood estimation {#sec-kl-mle}
 
 ### 3.1 Entropy, cross-entropy, and discrete KL divergence {#sec-info-theory}
 
@@ -380,7 +380,7 @@ $$
 
 Substituting $\lambda$ back into $\tilde{d}$ cancels the scalar factor $p(y; \theta) > 0$ and produces the stated closed form for $d^*$.
 
-[Figure 4](#fig-reparam-invariance) demonstrates the geometric consequence of [Theorem 3](#sec-ng-derivation): when optimizing a 1D Gaussian MLE under three distinct coordinate systems—$(\mu, \sigma)$, $(\mu, \log \sigma)$, and $(\mu, \sigma^2)$—Euclidean gradient descent follows three completely different paths in distribution space, whereas natural gradient traces virtually the same invariant curve.
+[Figure 4](#fig-reparam-invariance) demonstrates the geometric consequence of [Theorem 3](#sec-ng-derivation): when optimizing a 1D Gaussian MLE under three distinct coordinate systems, $(\mu, \sigma)$, $(\mu, \log \sigma)$, and $(\mu, \sigma^2)$, Euclidean gradient descent follows three completely different paths in distribution space, whereas natural gradient traces virtually the same invariant curve.
 
 ![Optimization trajectories mapped into Gaussian distribution space under three parameterizations: Gradient Descent depends strongly on coordinates, whereas Natural Gradient is invariant.](assets/reparameterization-invariance.svg){#fig-reparam-invariance}
 
@@ -404,7 +404,7 @@ $$
 H(\theta) = -\sum_{i=1}^m a''(\theta^T x^{(i)}) \, x^{(i)} (x^{(i)})^T.
 $$
 
-Because $H(\theta)$ is independent of $y$, we have $\mathbb{E}_{y \sim p(y; \theta)}[H(\theta)] = H(\theta)$, and therefore $\mathcal{I}(\theta) = -H(\theta)$ identically. Hence the Newton direction and the natural gradient direction coincide exactly on canonical GLMs. Outside canonical GLMs—for example, in the Gaussian location-scale model parameterized by $(\mu, \sigma)$—the observed Hessian $H(\theta)$ depends on the observed data $y$ and diverges from $-\mathcal{I}(\theta)$ away from the MLE, as illustrated in [Figure 5](#fig-glm-newton-ng).
+Because $H(\theta)$ is independent of $y$, we have $\mathbb{E}_{y \sim p(y; \theta)}[H(\theta)] = H(\theta)$, and therefore $\mathcal{I}(\theta) = -H(\theta)$ identically. Hence the Newton direction and the natural gradient direction coincide exactly on canonical GLMs. Outside canonical GLMs, for example in the Gaussian location-scale model parameterized by $(\mu, \sigma)$, the observed Hessian $H(\theta)$ depends on the observed data $y$ and diverges from $-\mathcal{I}(\theta)$ away from the MLE, as illustrated in [Figure 5](#fig-glm-newton-ng).
 
 ![Exact coincidence of Newton's method and Natural Gradient on logistic and Poisson GLMs, contrasted with observed Hessian versus Fisher curvature in the non-GLM Gaussian (mu, sigma) parameterization.](assets/glm-newton-vs-natural-gradient.svg){#fig-glm-newton-ng}
 
@@ -412,7 +412,7 @@ Because $H(\theta)$ is independent of $y$, we have $\mathbb{E}_{y \sim p(y; \the
 
 Although natural gradient resolves parameterization dependence and aligns with Newton's method on GLMs, it inherits Newton's computational barrier: storing the full $n \times n$ Fisher matrix costs $\mathcal{O}(n^2)$ memory and solving $\mathcal{I}(\theta) d = \nabla l(\theta)$ costs $\mathcal{O}(n^3)$ time, which is infeasible for deep neural networks with millions or billions of parameters.
 
-Modern **adaptive optimizers**—including AdaGrad, RMSProp, Adam, and AdamW—bridge this gap through two pragmatic approximations to $\mathcal{I}(\theta)$:
+Modern **adaptive optimizers**, including AdaGrad, RMSProp, Adam, and AdamW, bridge this gap through two pragmatic approximations to $\mathcal{I}(\theta)$:
 
 1. Empirical estimation from training gradients: rather than taking the theoretical expectation over $y \sim p(y; \theta)$, curvature is estimated directly from the mini-batch gradients $g_t$ observed during training.
 2. Diagonal restriction: all off-diagonal cross-parameter correlations are discarded, retaining only the main diagonal $\operatorname{diag}(g_t \odot g_t)$ (and using an elementwise square-root preconditioner for numerical stability).
@@ -441,7 +441,7 @@ Every mathematical claim, identity, and optimization method derived above is imp
 
 The validation outcomes confirm every theoretical prediction to machine or quadrature precision: canonical GLMs satisfy $\mathcal{I}(\theta) = -H(\theta)$ with exact cosine similarity $1.000000000000$ between Newton and natural gradient directions, whereas the non-GLM Gaussian $(\mu, \sigma)$ parameterization exhibits a curvature gap $\|\mathcal{I} + H\|_F = 0.2536$ away from the MLE; the second-order Taylor remainder of $D_{KL}$ scales with empirical order $2.997$; and natural gradient reduces cross-parameterization trajectory discrepancy by roughly $74\times$ relative to Euclidean gradient descent.
 
-## Appendix A: Closed-form normal qquation in linear regression {#sec-appendix-a}
+## Appendix A: Closed-form normal equation in linear regression {#sec-appendix-a}
 
 Consider linear regression on a dataset $\{(x^{(i)}, y^{(i)})\}_{i=1}^m$ where each feature vector $x^{(i)} \in \mathbb{R}^n$ includes the intercept $x_0^{(i)} = 1$ and $y^{(i)} \in \mathbb{R}$. Writing $X \in \mathbb{R}^{m \times n}$ for the design matrix and $y \in \mathbb{R}^m$ for the target vector, the sum-of-squared-errors loss is
 
