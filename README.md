@@ -125,12 +125,10 @@ print("MLE via (mu, log sigma):", m_log.to_mean_std(res_log.theta))
 
 Read the complete mathematical exposition, theorem proofs, empirical validation summary, and embedded SVG figures in [docs/report.md](docs/report.md).
 
-## AI contribution
+## Attribution and license
 
 While motivated by problem sets from Stanford University's CS229 (_Machine Learning_) course, the mathematical content, outline, notation, derivations, and proofs are the author's own work from _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)).
 
 AI assistance (Google Neon) was used to format the English report, scaffold the repository packaging and CI configuration, implement the Python modules, unit/theorem test suite, and validation harness, and generate the reproducible SVG figures. All equations, numerical implementations, and validation outputs were reviewed and verified against automated tests.
 
-## License and attribution
-
-Released under the MIT License; see [LICENSE](LICENSE). While motivated by problem sets from Stanford CS229 (_Machine Learning_), the mathematical exposition, outline, and proofs are authored by LeatuyrBertyk / Phan Gia Loc (`phangialoc07@gmail.com`) in _Tản mạn về tối ưu hóa trong Machine Learning cơ bản_ ([optimization_in_ml.pdf](optimization_in_ml.pdf)).
+Released under the MIT License; see [LICENSE](LICENSE). 
